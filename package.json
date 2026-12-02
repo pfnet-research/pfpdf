@@ -158,6 +158,9 @@
     "press-ready": {
       "shelljs": "0.10.0",
       "@types/shelljs": "0.10.0"
+    },
+    "i18next-ko": {
+      "i18next": "26.3.4"
     }
   }
 }

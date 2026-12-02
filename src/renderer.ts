@@ -6,10 +6,12 @@ import { createRequire } from 'node:module';
 import { StringDecoder } from 'node:string_decoder';
 import { InputError, RuntimeError } from './errors.js';
 import { AssetServer } from './assetserver.js';
-import type { ResourceManifest } from './resources.js';
+import { ResourceManifest } from './resources.js';
+import { viewerPath, patchedViewerAssets } from './viewer.js';
 
 export interface RenderJob {
   documentUrl: string;
+  viewerUrl?: string | undefined;
   outputPath: string;
   deadline: number;
   browserPath: string | null;
@@ -47,9 +49,17 @@ export async function renderDocument(job: DocumentRenderJob): Promise<RenderResu
   } catch (error) {
     throw new RuntimeError(`cannot create Vivliostyle context directory: ${(error as Error).message}`);
   }
-  const result = await renderWithAssetServer(server, { ...job, processCwd }, job.controller);
-  for (const page of server.slideOverflow) job.warn(`the slide on page ${page} extends outside the page and may be clipped`);
-  return result;
+  // Keep the Viewer on its own origin, as in Vivliostyle CLI's default setup.
+  const viewer = new AssetServer(new ResourceManifest(), patchedViewerAssets());
+  await viewer.start();
+  try {
+    const viewerUrl = new URL(viewerPath, viewer.documentUrl).href;
+    const result = await renderWithAssetServer(server, { ...job, processCwd, viewerUrl }, job.controller);
+    for (const page of server.slideOverflow) job.warn(`the slide on page ${page} extends outside the page and may be clipped`);
+    return result;
+  } finally {
+    await viewer.stop();
+  }
 }
 
 /** Coordinate server readiness, renderer completion, abort, and cleanup. */
@@ -125,6 +135,9 @@ export async function renderLocal(job: RenderJob): Promise<RenderResult> {
     job.logLevel === 'debug' ? 'debug' : 'info',
   ];
   args.push('--sandbox');
+  if (job.viewerUrl !== undefined) {
+    args.push('--viewer', job.viewerUrl);
+  }
   if (job.browserPath !== null) {
     args.push('--executable-browser', job.browserPath);
   }
