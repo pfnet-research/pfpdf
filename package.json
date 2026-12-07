@@ -119,7 +119,7 @@
     "typescript": "7.0.2"
   },
   "overrides": {
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.0",
     "prismjs": "1.30.0",
     "trim": "0.0.3",
     "uuid": "11.1.1",
@@ -130,37 +130,18 @@
       "vite": "8.1.6"
     },
     "katex": "0.18.2",
-    "@npmcli/arborist": {
-      "minimatch": "11.0.2"
-    },
-    "@npmcli/map-workspaces": {
-      "glob": "14.0.3",
-      "minimatch": "11.0.2"
-    },
-    "@npmcli/package-json": {
-      "glob": "14.0.3"
-    },
-    "cacache": {
-      "glob": "14.0.3"
-    },
-    "archiver-utils": {
-      "glob": "14.0.3"
-    },
-    "@tufjs/models": {
-      "minimatch": "11.0.2"
-    },
-    "ignore-walk": {
-      "minimatch": "11.0.2"
-    },
-    "readdir-glob": {
-      "minimatch": "11.0.2"
-    },
     "press-ready": {
       "shelljs": "0.10.0",
       "@types/shelljs": "0.10.0"
     },
     "i18next-ko": {
       "i18next": "26.3.4"
-    }
+    },
+    "fast-xml-parser": "5.12.1",
+    "tar": "8.0.2",
+    "cross-spawn": "7.1.1",
+    "ws": "8.23.0",
+    "minimatch": "11.0.10",
+    "glob": "14.0.8"
   }
 }
