@@ -3,6 +3,14 @@
 Notable changes to pfpdf are documented in this file. Versions follow Semantic
 Versioning; breaking changes before 1.0 are called out explicitly.
 
+## [0.8.1](https://github.com/pfnet-research/pfpdf/compare/v0.8.0...v0.8.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** PDF生成で使う依存関係を修正版に更新 ([#66](https://github.com/pfnet-research/pfpdf/issues/66)) ([fe0d2d4](https://github.com/pfnet-research/pfpdf/commit/fe0d2d4193d00441c7aacf857301aabaae192e9b))
+* **pdf:** update i18next and backport the Viewer translation merge fix ([#63](https://github.com/pfnet-research/pfpdf/issues/63)) ([a250a84](https://github.com/pfnet-research/pfpdf/commit/a250a84b45eb1e71115d02627f4488dc87a03c9d))
+
 ## [0.8.0](https://github.com/pfnet-research/pfpdf/compare/v0.7.0...v0.8.0) (2026-11-27)
 
 
