@@ -7825,6 +7825,21 @@
         "i18next": "^3.4.3"
       }
     },
+    "node_modules/i18next-ko/node_modules/typescript": {
+      "version": "6.0.3",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+      "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+      "license": "Apache-2.0",
+      "optional": true,
+      "peer": true,
+      "bin": {
+        "tsc": "bin/tsc",
+        "tsserver": "bin/tsserver"
+      },
+      "engines": {
+        "node": ">=14.17"
+      }
+    },
     "node_modules/i18next-ko/node_modules/i18next": {
       "version": "26.3.4",
       "resolved": "https://registry.npmjs.org/i18next/-/i18next-26.3.4.tgz",
