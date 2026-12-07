@@ -40,8 +40,8 @@ test('runtime glob and minimatch trees support the oldest supported Node', () =>
     if (updated && entry.engines?.node) {
       assert.ok(semver.satisfies('22.12.0', entry.engines.node), `${name}: ${entry.engines.node}`);
     }
-    if (name.endsWith('/glob')) assert.equal(entry.version, '14.0.3', name);
-    if (name.endsWith('/minimatch')) assert.equal(entry.version, '11.0.2', name);
+    if (name.endsWith('/glob')) assert.equal(entry.version, '14.0.8', name);
+    if (name.endsWith('/minimatch')) assert.equal(entry.version, '11.0.10', name);
   }
 });
 
@@ -66,10 +66,9 @@ test('cancelling the installed glob stops directory reads after rejection', asyn
 });
 
 test('installed minimatch bounds optimization and supports Windows paths', () => {
-  const matcher = new Minimatch(Array(8).fill('**/../a/b').join('/'), {
+  assert.throws(() => new Minimatch(Array(8).fill('**/../a/b').join('/'), {
     optimizationLevel: 2, braceExpandMax: 32,
-  });
-  assert.equal(matcher.set.length, 32);
+  }), RangeError);
   const windows = new Minimatch('C:/packages/*/package.json', {
     platform: 'win32', windowsPathsNoEscape: true, nocase: true,
   });
@@ -77,8 +76,7 @@ test('installed minimatch bounds optimization and supports Windows paths', () =>
 });
 
 test('the default glob export bounds its bundled matcher preprocessing', () => {
-  const walker = new Glob(Array(8).fill('**/../a/b').join('/'), { braceExpandMax: 32 });
-  assert.equal(walker.patterns.length, 32);
+  assert.throws(() => new Glob(Array(8).fill('**/../a/b').join('/'), { braceExpandMax: 32 }), RangeError);
 });
 
 test('workspace discovery and ignore-walk retain inclusion and negation', async (t) => {
