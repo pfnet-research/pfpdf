@@ -127,7 +127,7 @@
     "@vivliostyle/cli": {
       "handlebars": "4.7.10",
       "puppeteer-core": "25.13.0",
-      "vite": "8.1.6"
+      "vite": "8.1.7"
     },
     "katex": "0.18.2",
     "press-ready": {
@@ -142,6 +142,7 @@
     "cross-spawn": "7.1.1",
     "ws": "8.23.0",
     "minimatch": "11.0.10",
-    "glob": "14.0.8"
+    "glob": "14.0.8",
+    "semver": "7.8.6"
   }
 }
